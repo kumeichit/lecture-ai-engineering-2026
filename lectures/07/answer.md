@@ -8,19 +8,80 @@
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
+
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::801829805030:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
+
 
 ```
 
 - STEP 4 の apply の最後の行：
+website_bucket_name = "simplechat-web-31189ee848b9e5a3a6245a1b80"
+
 - STEP 4 の `cloudfront_distribution_id`：
+ "E2NCORZMHPDNIU"
+
 - STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+"message":"Unauthorized"}(aie2026-exercises)
+
+
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
+b1ce51 Bedrock response: {"output": {"message": {"content": [{"text": "日本の四国地方で一番高い山は石鎚山（いしづちさん）です。\n\n石鎚山は愛媛県と高知県の境に位置し、標高は1,982メートルです。石鎚山は日本百名山の一つに数えられ、多くの登山愛好家に親しまれています。また、石鎚山神社が山頂にあり、多くの参拝者も訪れています。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 12, "outputTokens": 103, "totalTokens": 115, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-13T05:23:50.952000+00:00 2026/12/13/[$LATEST]9237dd6e2c9941569c66f33ad3b1ce51 REPORT RequestId: 77156b4b-083a-4159-a5ec-c8055263ef65   Duration: 3139.55 ms   Billed Duration: 3478 ms        Memory Size: 128 MB     Max Memory Used: 90 MB Init Duration: 338.05 ms
 
 ```
 
 - 気づき・疑問：
+「日本の四国地方で一番高い山を教えてください。」という質問はAI各社のLLMでも高速モデルでは誤回答が多く、指標にしていますがきちんと答えられていました。推論サーバのデプロイは非常に難しく手順が込み入っている印象がありましたが、これほど高速かつ簡易的にできたのは驚きでした。
+
+
+
 
 ## 宿題
 
